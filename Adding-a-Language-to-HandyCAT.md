@@ -19,3 +19,4 @@ To add a new assistive typeahead for a language, you can:
 (1) get a standard Moses phrase table from somewhere -- Moses provides them for [several European languages](http://www.statmt.org/moses/RELEASE-3.0/models/), or you can build one yourself by training a Moses system. 
 (2) you will probably want to filter the phrase table, because we're going to create an in-memory index, and the unfiltered phrase table is unlikely to fit in memory. 
 - see [the moses docs](http://www.statmt.org/moses/?n=Moses.SupportTools#ntoc3) for one way to filter phrase tables.
+(3) point the language model autocompleter config at your phrase table
