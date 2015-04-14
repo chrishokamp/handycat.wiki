@@ -4,6 +4,8 @@ The resources and models you will need to build depend upon the components and s
 
 The baseline system does not need any language-specific components, because no assistance is available to the user in the platform. 
 
+##### [Adding a Phrase Table](#add_phrase_table)
+
 #### Adding Language Model Typeaheads
 
 Language model typeaheads use a phrase table together with a language model to provide high-quality autocompletion for a segment. For each source phrase, the possible completions are first generated from the phrase table, and then ranked by the language model.
@@ -11,3 +13,9 @@ Language model typeaheads use a phrase table together with a language model to p
 To add a new assistive typeahead for a language, you can:   
 (1) use a SRILM language model toge 
 (2) use a prefix-lookup lm 
+
+<a name="add_phrase_table"></a>
+#### Adding a Phrase Table
+(1) get a standard Moses phrase table from somewhere -- Moses provides them for [several European languages](http://www.statmt.org/moses/RELEASE-3.0/models/), or you can build one yourself by training a Moses system. 
+(2) you will probably want to filter the phrase table, because we're going to create an in-memory index, and the unfiltered phrase table is unlikely to fit in memory. 
+- see [the moses docs](http://www.statmt.org/moses/?n=Moses.SupportTools#ntoc3) for one way to filter phrase tables.
